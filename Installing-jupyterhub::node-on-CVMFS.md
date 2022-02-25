@@ -10,7 +10,7 @@ puppet module install puppetlabs/stdlib
 puppet module install puppet/selinux
 puppet module install puppet/nodejs
 # patch getwuid - ruby on CVMFS cannot interact correctly with LDAP
-# 1. Open .gem/ruby/2.*/gems/facter-*/lib/resolvers/identity_resolver.rb
+# 1. Open .gem/ruby/2.*/gems/facter-*/lib/facter/resolvers/identity.rb
 # 2. Comment lines 20 to 26
 # 3. Write and quit
 ```
