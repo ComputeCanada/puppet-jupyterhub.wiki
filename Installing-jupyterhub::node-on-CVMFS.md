@@ -36,4 +36,5 @@ prefix=/cvmfs/soft.computecanada.ca/custom/python/envs/jupyterhub_node/$version
 mkdir -p $prefix
 puppet apply -e "class { 'jupyterhub::base::install::venv': prefix => '${prefix}', python => '${python}' }; class { 'jupyterhub::node::install': prefix => '${prefix}' }" --modulepath=~/.puppetlabs/etc/code/modules/
 chmod -R o+rX $prefix
+$prefix/bin/jupyter lab clean
 ```
