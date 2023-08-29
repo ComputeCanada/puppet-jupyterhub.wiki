@@ -30,7 +30,7 @@ puppet module install $version.tar.gz --ignore-dependencies --force
 
 ## Install jupyterhub::node virtual environment on CVMFS
 ```
-module load python/3.6
+module load python/3
 python=$(which python)
 prefix=/cvmfs/soft.computecanada.ca/custom/python/envs/jupyterhub_node/$version
 mkdir -p $prefix
