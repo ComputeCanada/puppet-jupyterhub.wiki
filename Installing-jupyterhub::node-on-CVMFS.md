@@ -1,8 +1,6 @@
 # How to install jupyterhub::node on CVMFS
 
-## Setup puppet and nodejs
-
-### Install puppet
+## Install puppet
 ```
 module load ruby
 gem install puppet -v 6.13.0 --user-install
