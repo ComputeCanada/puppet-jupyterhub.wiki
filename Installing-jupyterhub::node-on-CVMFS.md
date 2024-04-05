@@ -15,26 +15,20 @@ puppet module install puppet/nodejs
 # 3. Write and quit
 ```
 
-### Install node 12
-```
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.3/install.sh | bash
-nvm install 12
-```
-
 ## Install latest version of puppet-jupyterhub locally
+
+## Install puppet-jupyterhub and jupyterhub::node virtual environment on CVMFS
 ```
 version=v2.2.0
-wget https://github.com/ComputeCanada/puppet-jupyterhub/archive/$version.tar.gz 
-puppet module install $version.tar.gz --ignore-dependencies --force
-```
-
-## Install jupyterhub::node virtual environment on CVMFS
-```
-module load python/3
-python=$(which python)
 prefix=/cvmfs/soft.computecanada.ca/custom/python/envs/jupyterhub_node/$version
 mkdir -p $prefix
-puppet apply -e "class { 'jupyterhub::base::install::venv': prefix => '${prefix}', python => '${python}' }; class { 'jupyterhub::node::install': prefix => '${prefix}' }" --modulepath=~/.puppetlabs/etc/code/modules/
+
+wget https://github.com/ComputeCanada/puppet-jupyterhub/archive/$version.tar.gz 
+puppet module install $version.tar.gz --ignore-dependencies --force --target-dir $prefix/puppet
+module load python/3
+python=$(which python)
+
+puppet apply -e "class { 'jupyterhub::base::install::venv': prefix => '${prefix}', python => '${python}' }; class { 'jupyterhub::node::install': prefix => '${prefix}' }" --modulepath=$prefix/puppet
 chmod -R o+rX $prefix
 $prefix/bin/jupyter lab clean
 ```
