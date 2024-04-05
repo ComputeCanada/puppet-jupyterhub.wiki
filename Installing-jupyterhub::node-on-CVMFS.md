@@ -13,8 +13,6 @@ puppet module install puppet/nodejs
 # 3. Write and quit
 ```
 
-## Install latest version of puppet-jupyterhub locally
-
 ## Install puppet-jupyterhub and jupyterhub::node virtual environment on CVMFS
 ```
 version=v2.2.0
